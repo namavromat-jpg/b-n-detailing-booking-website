@@ -5,7 +5,7 @@ Makes:  qr.png (big QR code), flyer.html and flyer.pdf
         (2 flyers per letter page; cut in half -> 250 sheets = 500 flyers)
 Needs:  pip install segno   (and Playwright for the PDF)
 """
-import sys, io, pathlib, subprocess
+import sys, pathlib, subprocess
 
 here = pathlib.Path(__file__).parent
 url = sys.argv[1] if len(sys.argv) > 1 else None
@@ -14,9 +14,7 @@ if url:
     import segno
     qr = segno.make(url, error="h")
     qr.save(here / "qr.png", scale=30, border=2)
-    buf = io.BytesIO()
-    qr.save(buf, kind="svg", scale=10, border=0, dark="#0b1530", xmldecl=False, svgns=True)
-    qr_svg = buf.getvalue().decode()
+    qr_svg = f'<img src="{qr.png_data_uri(scale=12, border=3, dark="#0b1530")}" alt="QR code">'
     shown = url.replace("https://", "").replace("http://", "").rstrip("/")
 else:
     qr_svg = '<div style="width:100%;aspect-ratio:1;display:grid;place-items:center;border:3px dashed #0b1530;font:700 18px Inter;text-align:center">DRAFT<br>QR goes here<br>once the site is live</div>'
@@ -64,7 +62,7 @@ html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>B&amp;N Detai
 .small{{font-size:9.5pt;color:#4a5578;margin:.08in 0}}
 .code{{background:#0b1530;color:#fff;font-size:12pt;padding:.08in .12in;border-radius:8px;text-align:center}}
 .code b{{color:#e4ff3a;font:900 14pt Archivo}}
-.qr svg{{width:100%;height:auto;display:block}}
+.qr img{{width:100%;height:auto;display:block;image-rendering:pixelated}}
 .scan{{font:900 15pt/1.1 Archivo;text-align:center;margin-top:.08in;color:#1546d6}}
 .bot{{background:#e4ff3a;text-align:center;font:700 12pt Inter;padding:.12in}}
 </style></head><body><div class="page">{one}{one}</div></body></html>"""

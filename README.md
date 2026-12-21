@@ -1,5 +1,7 @@
 # B&N Detailing booking website
 
+Live site: https://namavromat-jpg.github.io/b-n-detailing-booking-website/ (after GitHub Pages is turned on). `flyer.pdf` and `qr.png` are ready to print and point there.
+
 Mobile interior and exterior car detailing in Aurora, CO. `index.html` is the whole site: prices, a booking form with a live price total, a free-quote form for big SUVs/trucks/vans, and an FAQ.
 
 ## Set up bookings
