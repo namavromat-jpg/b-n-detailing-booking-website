@@ -126,6 +126,45 @@ footer{background:#0b1530;color:#aab6e0;padding:34px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer b{color:#fff}
 
+.badge{display:inline-block;background:#0b1530;color:var(--lime);font:800 14px Archivo,sans-serif;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.dark{background:#0b1530;color:#fff}
+.dark .sub{color:#c6d1f5}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs div{border-radius:22px;padding:26px}
+.vs .them{background:#16224a}
+.vs .us{background:var(--lime);color:#0b1530}
+.vs ul{list-style:none;padding:0;margin:12px 0 0}
+.vs li{padding:7px 0;border-top:1px solid #ffffff22;font-weight:600}
+.vs .us li{border-color:#0b153022}
+.vs .them li::before{content:"✕  ";color:#ff8a8a}
+.vs .us li::before{content:"✓  "}
+.promise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.promise{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.promise{grid-template-columns:minmax(0,1fr)}}
+.promise div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px}
+.promise b{display:block;font:900 22px/1.1 Archivo,sans-serif;margin-bottom:8px}
+.promise p{margin:0;color:var(--muted)}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rev{background:var(--card);border-radius:22px;padding:24px}
+.rev .st{color:#f5b400;font-size:20px;letter-spacing:2px}
+.rev p{margin:8px 0}.rev cite{font-style:normal;font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;background:var(--card)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gal figcaption{padding:10px 14px;font-weight:600;font-size:15px}
+.founder{background:var(--blue);color:#fff;border-radius:26px;padding:34px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:800px){.founder{grid-template-columns:minmax(0,1fr)}}
+.founder .big{font:900 clamp(56px,9vw,96px)/1 Archivo,sans-serif;color:var(--lime)}
+.gift{background:var(--lime);color:#0b1530;border-radius:26px;padding:30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.gift .btn{background:#0b1530;color:#fff}
+.toast{position:fixed;right:16px;bottom:16px;z-index:30;max-width:340px;background:#0b1530;color:#fff;border-radius:20px;padding:20px;box-shadow:0 12px 40px #0008;transform:translateY(140%);transition:transform .35s}
+.toast.on{transform:none}
+.toast b{font:900 20px Archivo,sans-serif;display:block;margin-bottom:4px}
+.toast p{margin:0 0 12px;color:#c6d1f5;font-size:15px}
+.toast .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+.toast .btn{min-height:46px;width:100%}
+@media(max-width:700px){.toast{left:12px;right:12px;bottom:88px;max-width:none}}
 .mbar{display:none}
 @media(max-width:700px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}.mbar .btn{width:100%;box-shadow:0 8px 24px #0006}body{padding-bottom:80px}}
 </style>
@@ -149,6 +188,7 @@ footer b{color:#fff}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
+      <span class="badge">Now booking in Aurora · opening deal $20 off</span>
       <h1>We detail your car in your driveway.</h1>
       <p class="lead">Mobile interior and exterior detailing in Aurora, CO. You book online in about a minute, we show up with everything we need, and you don't have to leave the house.</p>
       <div class="cta">
@@ -159,6 +199,7 @@ footer b{color:#fff}
         <li>We come to you</li>
         <li>Pay after the job</li>
         <li>Interior + exterior</li>
+        <li>Not happy? We redo it free</li>
       </ul>
     </div>
     <svg viewBox="0 0 600 380" role="img" aria-label="A freshly detailed car parked in a driveway, shining">
@@ -214,6 +255,52 @@ footer b{color:#fff}
     </div>
     <div class="addons">
       <span>+ Pet hair removal $25</span><span>+ Seat shampoo $40</span><span>+ Headlight restoration $40</span><span>+ Engine bay clean $30</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="winter">
+  <div class="wrap">
+    <h2>Colorado winter is eating your car right now.</h2>
+    <p class="sub">The mag chloride and salt they spray on Aurora roads sticks to your paint, wheels and floor mats, and it keeps working on them until it's washed off. Every week you wait, it builds up. Your $5 drive-through wash doesn't get it all.</p>
+    <div class="vs">
+      <div class="them"><h3>Drive-through car wash</h3><ul><li>Brushes that swirl and scratch paint</li><li>Misses wheels, jambs and under the trim</li><li>Interior? Vacuum it yourself</li><li>You drive there and wait in line</li></ul></div>
+      <div class="us"><h3>B&amp;N Detailing</h3><ul><li>Gentle hand wash, every panel</li><li>Wheels, tires, jambs and glass done by hand</li><li>Inside cleaned top to bottom</li><li>We come to you. You don't move.</li></ul></div>
+    </div>
+    <div class="cta" style="margin-top:28px"><a class="btn" href="#book">Get the salt off: book now →</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Our promise to you</h2>
+    <p class="sub">We're two local guys building this one driveway at a time, so every car has to be one you'd tell your neighbor about.</p>
+    <div class="promise">
+      <div><b>Happy or we redo it</b><p>If something's not right, tell us before we leave and we fix it on the spot, free.</p></div>
+      <div><b>Pay after</b><p>No deposit, no card online. You pay once you've seen the car.</p></div>
+      <div><b>We bring it all</b><p>Soap, towels, vacuum, products. You just tell us where the car is.</p></div>
+      <div><b>Your neighbors</b><p>We live here. Same Aurora streets, same winter roads.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div id="revWrap" class="hidden">
+      <h2>What Aurora is saying</h2>
+      <div class="revs" id="revs"></div>
+    </div>
+    <div id="galWrap" class="hidden" style="margin-top:40px">
+      <h2>Cars we've cleaned</h2>
+      <div class="gal" id="gal"></div>
+    </div>
+    <div class="founder" id="founder">
+      <div>
+        <h2>Be one of our first 50 customers.</h2>
+        <p style="font-size:18px;color:#dbe4ff;margin:0 0 20px">We're new, so you get our full attention and our best price. Use code <b style="color:var(--lime)">NEIGHBOR20</b> for $20 off your Full Detail. All we ask is an honest review afterward.</p>
+        <a class="btn" href="#book" data-pick="full">Claim my $20 off →</a>
+      </div>
+      <div class="big">$20<br>off</div>
     </div>
   </div>
 </section>
@@ -311,6 +398,15 @@ footer b{color:#fff}
   </div>
 </section>
 
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="gift">
+      <div><h2 style="margin:0">Give a detail as a gift.</h2><p style="margin:6px 0 0;font-size:18px">Perfect for parents, a partner or a new driver. Text us and we'll set it up.</p></div>
+      <a class="btn" id="giftBtn" href="#book">Text us about a gift</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding-top:0">
   <div class="wrap faq">
     <h2>Questions</h2>
@@ -338,6 +434,13 @@ footer b{color:#fff}
   </div>
 </footer>
 
+<div class="toast" id="toast" role="dialog" aria-label="Booking reminder">
+  <button class="x" id="toastX" aria-label="Close">×</button>
+  <b>Still thinking?</b>
+  <p>There are only two of us, so spots go fast. Booking takes about a minute and you pay after.</p>
+  <a class="btn" href="#book" id="toastGo">Book my spot</a>
+</div>
+
 <div class="mbar"><a class="btn" href="#book">Book now: from $69</a></div>
 
 <script>
@@ -350,6 +453,12 @@ const PHONES = [                   // first number gets the booking texts; both 
 ].filter(p => p.num);
 const PHONE = PHONES[0]?.num || "";
 const PROMO = {code:"NEIGHBOR20", off:20, only:"full"};
+// REAL reviews only, copied from what customers text you. They show up automatically.
+// e.g. {name:"Maria G.", area:"Saddle Rock", text:"My SUV looks brand new.", stars:5}
+const REVIEWS = [];
+// REAL photos of cars you cleaned: put the files in a "photos" folder, then list them here.
+// e.g. {src:"photos/civic-after.jpg", caption:"Honda Civic, full detail"}
+const PHOTOS = [];
 /* ========================== */
 
 const SVC = [
@@ -494,6 +603,36 @@ $("quoteForm").addEventListener("submit", async e => {
     e.target.reset();
   } catch(x) { $("qerr").textContent = fail(x); $("qerr").classList.remove("hidden"); }
 });
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if (REVIEWS.length) {
+  $("revs").innerHTML = REVIEWS.map(r => `<div class="rev"><div class="st">${"★".repeat(r.stars||5)}</div><p>“${esc(r.text)}”</p><cite>${esc(r.name)}${r.area ? " · " + esc(r.area) : ""}</cite></div>`).join("");
+  $("revWrap").classList.remove("hidden");
+}
+if (PHOTOS.length) {
+  $("gal").innerHTML = PHOTOS.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.caption||"")}" loading="lazy"><figcaption>${esc(p.caption||"")}</figcaption></figure>`).join("");
+  $("galWrap").classList.remove("hidden");
+}
+if (REVIEWS.length || PHOTOS.length) $("founder").style.marginTop = "40px";
+
+if (PHONE) $("giftBtn").href = "sms:" + PHONE.replace(/[^\d+]/g,"") + "?body=" + encodeURIComponent("Hi B&N! I'd like to buy a detail as a gift.");
+
+// "Still thinking?" nudge: once per visit, after scrolling a bit, not while booking
+let toastShown = false;
+const toast = $("toast");
+const hideToast = () => toast.classList.remove("on");
+addEventListener("scroll", () => {
+  if (toastShown) return;
+  const b = $("book").getBoundingClientRect();
+  const inBook = b.top < innerHeight && b.bottom > 0;
+  if (scrollY > innerHeight * 1.5 && !inBook) {
+    toastShown = true;
+    try { if (sessionStorage.getItem("bnToast")) return; sessionStorage.setItem("bnToast","1"); } catch(e) {}
+    setTimeout(() => toast.classList.add("on"), 600);
+  }
+}, {passive:true});
+$("toastX").addEventListener("click", hideToast);
+$("toastGo").addEventListener("click", hideToast);
 
 render();
 }
