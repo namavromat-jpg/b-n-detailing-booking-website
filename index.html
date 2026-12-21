@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B&amp;N Detailing</title>
+<meta name="claude:search" content="Mobile car detailing website for Aurora, Colorado with an online booking form. Visitors pick interior, exterior or a full detail, choose their vehicle size, see the price, pick a date and time, and book; large SUVs and trucks can ask for a free quote. Bold cobalt-blue landing page with a car illustration, price cards and a step-by-step booking form.">
+<meta name="description" content="B&N Detailing — mobile interior & exterior car detailing in Aurora, CO. We come to your driveway. Book online in 60 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--blue:#1546d6;--blue2:#0f35a8;--lime:#e4ff3a;--ink:light-dark(#0b1530,#eef2ff);--bg:light-dark(#ffffff,#0a1230);--card:light-dark(#f2f5ff,#13205a);--line:light-dark(#d6def7,#24357a);--muted:light-dark(#4a5578,#aab6e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:900}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:900}
+h3{font-size:22px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 17px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:var(--lime);color:#0b1530;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* top bar */
+.promo{background:var(--lime);color:#0b1530;text-align:center;font-weight:700;padding:9px 16px;font-size:15px}
+nav{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font:900 24px Archivo,sans-serif;text-decoration:none;letter-spacing:-.5px}
+.logo span{color:var(--lime)}
+nav .links{display:flex;gap:22px;align-items:center}
+nav .links a:not(.btn){text-decoration:none;font-weight:600}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:700px){nav .links a:not(.btn){display:none}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:40px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero p.lead{font-size:19px;max-width:30em;color:#dbe4ff}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.ticks{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.ticks li::before{content:"✓ ";color:var(--lime)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:560px;margin:0 auto}}
+
+/* sections */
+section{padding:72px 0}
+.sub{color:var(--muted);font-size:18px;max-width:40em;margin:0 0 32px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.price.hot{background:var(--blue);color:#fff;border-color:var(--blue);position:relative}
+.price.hot .tag{position:absolute;top:-14px;left:24px;background:var(--lime);color:#0b1530;font:800 14px Archivo,sans-serif;padding:5px 12px;border-radius:999px}
+.amt{font:900 52px Archivo,sans-serif;line-height:1;margin:6px 0 2px}
+.amt small{font-size:17px;font-weight:600;opacity:.8}
+.price ul{padding-left:20px;margin:16px 0 24px;flex:1}
+.price li{margin:4px 0}
+.price .note{font-size:14px;opacity:.8;margin:0}
+.price .btn{margin-top:auto}
+.price:not(.hot) .btn{background:var(--blue);color:#fff}
+.addons{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.addons span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:4px solid var(--blue);padding-top:16px}
+.steps b{font:900 44px Archivo,sans-serif;color:var(--blue);display:block;line-height:1}
+:root[data-theme=dark] .steps b{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps b{color:var(--lime)}}
+
+/* booking */
+#book{background:var(--blue);color:#fff}
+#book .sub{color:#dbe4ff}
+.bk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+form.card{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font:800 20px Archivo,sans-serif;margin-bottom:12px;padding:0}
+legend i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;margin-right:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt label{display:block;height:100%;border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;background:var(--card)}
+.opt label b{display:block;font-size:16px}
+.opt label span{font-size:14px;color:var(--muted)}
+.opt input:checked+label{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);background:light-dark(#e7edff,#1c2d78)}
+.opt input:focus-visible+label{outline:3px solid var(--lime);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.f label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;min-height:48px;font:16px Inter,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.f textarea{min-height:80px;resize:vertical}
+.f.full{grid-column:1/-1}
+.chk{display:flex;gap:10px;flex-wrap:wrap}
+.chk label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:15px;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.summary{position:sticky;top:84px;background:#0b1530;border-radius:24px;padding:26px}
+.summary .total{font:900 56px Archivo,sans-serif;line-height:1;color:var(--lime);margin:4px 0}
+.summary dl{margin:16px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.summary dt{color:#aab6e0}.summary dd{margin:0;text-align:right;font-weight:600}
+.summary .btn{width:100%;font-size:19px;min-height:58px}
+.summary p{font-size:14px;color:#c6d1f5;margin:12px 0 0}
+.err{color:#ff8a8a;font-weight:700;margin:10px 0 0;font-size:15px}
+.done{text-align:center;padding:40px 20px}
+.done h3{font-size:32px}
+.hidden{display:none!important}
+
+/* quote */
+.quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.quote{grid-template-columns:minmax(0,1fr)}}
+.quote form{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:12px}
+
+.faq details{border-bottom:2px solid var(--line);padding:18px 0}
+.faq summary{font:700 19px Archivo,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq p{margin:8px 0 0;color:var(--muted)}
+
+.final{background:var(--lime);color:#0b1530;text-align:center}
+.final h2{max-width:16em;margin:0 auto .3em}
+.final .btn{background:#0b1530;color:#fff;margin-top:12px}
+footer{background:#0b1530;color:#aab6e0;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff}
+
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}.mbar .btn{width:100%;box-shadow:0 8px 24px #0006}body{padding-bottom:80px}}
+</style>
+</head>
+<body>
+
+<div class="promo">Flyer special: use code <b>NEIGHBOR20</b> for $20 off your first Full Detail</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">B<span>&amp;</span>N Detailing</a>
+    <div class="links">
+      <a href="#prices">Prices</a>
+      <a href="#quote">Free quote</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="#book">Book now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>We detail your car in your driveway.</h1>
+      <p class="lead">Mobile interior and exterior detailing in Aurora, CO. You book online in about a minute, we show up with everything we need, and you don't have to leave the house.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book my detail →</a>
+        <a class="btn ghost" href="#quote">Free quote for big SUVs</a>
+      </div>
+      <ul class="ticks">
+        <li>We come to you</li>
+        <li>Pay after the job</li>
+        <li>Interior + exterior</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 600 380" role="img" aria-label="A freshly detailed car parked in a driveway, shining">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d6ff"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#1b3fae"/></linearGradient>
+      </defs>
+      <rect x="0" y="300" width="600" height="80" fill="#0f35a8"/>
+      <rect x="40" y="312" width="520" height="10" rx="5" fill="#2a56d8"/>
+      <circle cx="510" cy="70" r="16" fill="#e4ff3a" opacity=".9"/><circle cx="80" cy="110" r="10" fill="#fff" opacity=".35"/><circle cx="110" cy="80" r="6" fill="#fff" opacity=".35"/><circle cx="540" cy="150" r="8" fill="#fff" opacity=".35"/>
+      <path d="M70 270 Q70 228 110 222 L190 212 Q230 150 300 146 L390 146 Q440 148 480 206 L520 214 Q552 222 554 256 L554 276 Q554 290 540 290 L84 290 Q70 290 70 276 Z" fill="url(#body)"/>
+      <path d="M212 210 Q244 164 300 162 L336 162 L336 210 Z" fill="url(#glass)"/>
+      <path d="M352 162 L388 162 Q426 164 456 210 L352 210 Z" fill="url(#glass)"/>
+      <path d="M232 186 L262 168" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M372 186 L396 170" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M110 240 L520 240" stroke="#9fb4ff" stroke-width="3"/>
+      <rect x="520" y="230" width="30" height="14" rx="5" fill="#e4ff3a"/>
+      <rect x="74" y="236" width="22" height="12" rx="4" fill="#ff6b6b"/>
+      <circle cx="170" cy="290" r="40" fill="#0b1530"/><circle cx="170" cy="290" r="18" fill="#c9d6ff"/>
+      <circle cx="450" cy="290" r="40" fill="#0b1530"/><circle cx="450" cy="290" r="18" fill="#c9d6ff"/>
+      <g fill="#e4ff3a"><path d="M300 110 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/><path d="M470 160 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M130 196 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/></g>
+    </svg>
+  </div>
+</header>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Simple prices. No surprises.</h2>
+    <p class="sub">Prices below are for cars and small SUVs. Midsize SUVs and trucks add a bit, since there's more to clean. 3-row SUVs, full-size trucks and vans get a free quote.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>Exterior Shine</h3>
+        <div class="amt">$69 <small>car</small></div>
+        <p class="note">$89 midsize SUV / truck</p>
+        <ul><li>Foam hand wash and dry</li><li>Wheels, tires and wheel wells</li><li>Tire shine</li><li>Spray wax for a shine that lasts</li><li>Streak-free outside glass</li></ul>
+        <a class="btn" href="#book" data-pick="exterior">Book exterior</a>
+      </div>
+      <div class="price hot">
+        <span class="tag">Most popular · save $19</span>
+        <h3>Full Detail</h3>
+        <div class="amt">$149 <small>car</small></div>
+        <p class="note">$189 midsize SUV / truck</p>
+        <ul><li>Everything in Exterior Shine</li><li>Everything in Interior Deep Clean</li><li>Door jambs wiped down</li><li>Air freshener of your choice</li><li>Looks and smells new</li></ul>
+        <a class="btn" href="#book" data-pick="full">Book full detail</a>
+      </div>
+      <div class="price">
+        <h3>Interior Deep Clean</h3>
+        <div class="amt">$99 <small>car</small></div>
+        <p class="note">$129 midsize SUV / truck</p>
+        <ul><li>Full vacuum: seats, carpet, mats, trunk</li><li>Dash, console and cup holders</li><li>Door panels and vents</li><li>Inside glass and mirrors</li><li>Mats scrubbed</li></ul>
+        <a class="btn" href="#book" data-pick="interior">Book interior</a>
+      </div>
+    </div>
+    <div class="addons">
+      <span>+ Pet hair removal $25</span><span>+ Seat shampoo $40</span><span>+ Headlight restoration $40</span><span>+ Engine bay clean $30</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Book online</h3><p>Pick your service, your car and a time that works. Takes about a minute.</p></div>
+      <div><b>2</b><h3>We text you</h3><p>We text to confirm your time, usually within a few hours.</p></div>
+      <div><b>3</b><h3>We show up and clean</h3><p>We bring the supplies. You pay when it's done and you're happy with it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2>Book your detail</h2>
+    <p class="sub">There are only two of us, so we can only do a few cars a day. Grab your spot before the week fills up.</p>
+    <div class="bk">
+      <form class="card" id="bookForm" novalidate>
+        <div id="formBody">
+          <fieldset>
+            <legend><i>1</i>Pick your service</legend>
+            <div class="opts" id="svcOpts"></div>
+          </fieldset>
+          <fieldset>
+            <legend><i>2</i>What are you driving?</legend>
+            <div class="opts" id="sizeOpts"></div>
+          </fieldset>
+          <fieldset>
+            <legend><i>3</i>Add-ons (optional)</legend>
+            <div class="chk" id="addOpts"></div>
+          </fieldset>
+          <fieldset>
+            <legend><i>4</i>When should we come?</legend>
+            <div class="grid2">
+              <div class="f"><label for="date">Day</label><input type="date" id="date" name="date" required></div>
+              <div class="f"><label for="time">Time</label>
+                <select id="time" name="time" required>
+                  <option value="">Choose a time</option>
+                  <option>8:00 AM</option><option>10:30 AM</option><option>1:00 PM</option><option>3:30 PM</option><option>6:00 PM</option>
+                </select></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><i>5</i>Where and who</legend>
+            <div class="grid2">
+              <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="f"><label for="phone">Phone (we text to confirm)</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="f full"><label for="address">Address in Aurora</label><input id="address" name="address" autocomplete="street-address" required></div>
+              <div class="f"><label for="vehicle">Car make and model</label><input id="vehicle" name="vehicle" placeholder="e.g. Honda Civic"></div>
+              <div class="f"><label for="promo">Promo code</label><input id="promo" name="promo" placeholder="NEIGHBOR20"></div>
+              <div class="f full"><label for="notes">Anything we should know?</label><textarea id="notes" name="notes" placeholder="Dog hair, stains, gate code…"></textarea></div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="done hidden" id="done">
+          <h3>You're booked in!</h3>
+          <p>We got your request and will text you soon to confirm your time.</p>
+          <a class="btn" href="#top" style="background:var(--blue);color:#fff">Back to top</a>
+        </div>
+      </form>
+
+      <aside class="summary" id="summary">
+        <div style="font-weight:600;color:#aab6e0">Your total</div>
+        <div class="total" id="total">$149</div>
+        <dl id="lines"></dl>
+        <button class="btn" type="submit" form="bookForm" id="submitBtn">Book my spot</button>
+        <p class="err hidden" id="err"></p>
+        <p>No payment now. You pay after the job's done.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap quote">
+    <div>
+      <h2>Big SUV, truck or van? Get a free quote.</h2>
+      <p class="sub">Tahoes, Suburbans, Expeditions, minivans and full-size trucks take more time, so we price them one by one. Tell us what you drive and we'll text you a price, usually the same day. No obligation.</p>
+    </div>
+    <form id="quoteForm" novalidate>
+      <div class="f"><label for="qname">Your name</label><input id="qname" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="f"><label for="qvehicle">Year, make and model</label><input id="qvehicle" name="vehicle" placeholder="e.g. 2019 Chevy Tahoe" required></div>
+      <div class="f"><label for="qsvc">What do you want done?</label>
+        <select id="qsvc" name="service"><option>Full Detail (inside + out)</option><option>Interior only</option><option>Exterior only</option></select></div>
+      <div class="f"><label for="qnotes">How dirty is it? (be honest!)</label><textarea id="qnotes" name="notes"></textarea></div>
+      <button class="btn" type="submit" style="background:var(--blue);color:#fff">Get my free quote</button>
+      <p class="err hidden" id="qerr"></p>
+      <p class="hidden" id="qdone" style="font-weight:700;margin:0">Got it! We'll text you a price soon.</p>
+    </form>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>Do I need to be home?</summary><p>Not really. As long as the car is unlocked (or you leave us the key) and parked somewhere we can work, like your driveway, we can get it done while you're at work or inside.</p></details>
+    <details><summary>Do you need my water or power?</summary><p>We may ask to use an outside spigot and outlet. If that's a problem, just put it in the notes when you book.</p></details>
+    <details><summary>How long does it take?</summary><p>Exterior is about 1 hour, interior about 1.5 hours, and a Full Detail about 2.5 to 3 hours depending on the car.</p></details>
+    <details><summary>How do I pay?</summary><p>After the job is done. Cash, Venmo, Zelle or Cash App.</p></details>
+    <details><summary>What areas do you cover?</summary><p>Aurora and the neighborhoods around it. Not sure if you're close enough? Book anyway and we'll let you know.</p></details>
+    <details><summary>What if it rains or snows?</summary><p>We'll text you and move your appointment to the next good day. Interior-only jobs can usually still happen.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Your car could be spotless this week.</h2>
+    <p style="font-size:18px;margin:0">Takes about a minute. No payment until it's done.</p>
+    <a class="btn" href="#book">Book my detail now →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>B&amp;N Detailing</b> · Mobile car detailing in Aurora, CO</div>
+    <div id="contact"></div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn" href="#book">Book now: from $69</a></div>
+
+<script>
+{
+/* ======= EDIT THESE ======= */
+const BOOKING_EMAIL = "";          // where bookings get emailed, e.g. "bndetailing@gmail.com"
+const PHONE = "";                  // shown on the site, e.g. "(720) 555-0123"
+const PROMO = {code:"NEIGHBOR20", off:20, only:"full"};
+/* ========================== */
+
+const SVC = [
+  {id:"full", name:"Full Detail", desc:"Inside + out · best value", car:149, mid:189},
+  {id:"interior", name:"Interior Deep Clean", desc:"Vacuum, wipe-down, glass", car:99, mid:129},
+  {id:"exterior", name:"Exterior Shine", desc:"Hand wash, wheels, wax", car:69, mid:89}
+];
+const SIZES = [
+  {id:"car", name:"Car / small SUV", desc:"Sedan, coupe, CR-V, RAV4"},
+  {id:"mid", name:"Midsize SUV / truck", desc:"Explorer, 4Runner, Tacoma"},
+  {id:"big", name:"3-row SUV / van / big truck", desc:"Free quote, we text a price"}
+];
+const ADDS = [
+  {id:"pet", name:"Pet hair", price:25},
+  {id:"shampoo", name:"Seat shampoo", price:40},
+  {id:"headlights", name:"Headlights", price:40},
+  {id:"engine", name:"Engine bay", price:30}
+];
+
+const $ = id => document.getElementById(id);
+const opt = (group, o, sub, checked) => `<div class="opt"><input type="radio" name="${group}" id="${group}-${o.id}" value="${o.id}"${checked?" checked":""}><label for="${group}-${o.id}"><b>${o.name}</b><span>${sub}</span></label></div>`;
+
+$("svcOpts").innerHTML = SVC.map((s,i) => opt("service", s, `${s.desc} · from $${s.car}`, i===0)).join("");
+$("sizeOpts").innerHTML = SIZES.map((s,i) => opt("size", s, s.desc, i===0)).join("");
+$("addOpts").innerHTML = ADDS.map(a => `<label><input type="checkbox" name="addon" id="add-${a.id}" value="${a.id}"> ${a.name} +$${a.price}</label>`).join("");
+
+if (PHONE) $("contact").textContent = "Call or text: " + PHONE;
+
+// date: earliest is tomorrow (local)
+const d = new Date(); d.setDate(d.getDate()+1);
+const pad = n => String(n).padStart(2,"0");
+$("date").min = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+const form = $("bookForm");
+function state(){
+  const svc = SVC.find(s => s.id === form.service.value) || SVC[0];
+  const size = form.size.value;
+  const adds = ADDS.filter(a => $("add-"+a.id).checked);
+  const promoOk = $("promo").value.trim().toUpperCase() === PROMO.code && svc.id === PROMO.only;
+  const quote = size === "big";
+  const base = quote ? 0 : (size === "mid" ? svc.mid : svc.car);
+  const addTotal = adds.reduce((t,a) => t + a.price, 0);
+  const total = quote ? null : base + addTotal - (promoOk ? PROMO.off : 0);
+  return {svc, size, adds, promoOk, quote, base, total};
+}
+function render(){
+  const s = state();
+  $("total").textContent = s.quote ? "Free quote" : "$" + s.total;
+  $("total").style.fontSize = s.quote ? "40px" : "";
+  const rows = [[s.svc.name, s.quote ? "quote" : "$"+s.base]];
+  s.adds.forEach(a => rows.push([a.name, "+$"+a.price]));
+  if (s.promoOk) rows.push(["Code " + PROMO.code, "−$"+PROMO.off]);
+  $("lines").innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
+  $("submitBtn").textContent = s.quote ? "Request my spot + quote" : "Book my spot";
+}
+form.addEventListener("input", render);
+form.addEventListener("change", render);
+
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+  $("service-" + b.dataset.pick).checked = true; render();
+}));
+
+async function send(subject, data){
+  if (!BOOKING_EMAIL) throw new Error("setup");
+  const r = await fetch("https://formsubmit.co/ajax/" + BOOKING_EMAIL, {
+    method:"POST",
+    headers:{"Content-Type":"application/json", Accept:"application/json"},
+    body: JSON.stringify({_subject: subject, _template:"table", _captcha:"false", ...data})
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || "send failed");
+}
+const fail = e => e.message === "setup"
+  ? "Booking isn't hooked up yet (owner: add your email in the code)."
+  : "Couldn't send that. Please try again" + (PHONE ? " or text us at " + PHONE : "") + ".";
+
+function check(ids){
+  const bad = ids.filter(id => !$(id).value.trim());
+  ids.forEach(id => $(id).style.borderColor = bad.includes(id) ? "#e5484d" : "");
+  return bad.length === 0;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  $("err").classList.add("hidden");
+  if (!check(["date","time","name","phone","address"])) {
+    $("err").textContent = "Fill in the day, time, name, phone and address.";
+    $("err").classList.remove("hidden");
+    return;
+  }
+  const s = state();
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    await send(`New booking: ${s.svc.name} on ${$("date").value} ${$("time").value}`, {
+      Service: s.svc.name,
+      Vehicle_size: SIZES.find(z => z.id === s.size).name,
+      Add_ons: s.adds.map(a => a.name).join(", ") || "none",
+      Price: s.quote ? "NEEDS QUOTE" : "$" + s.total,
+      Promo: s.promoOk ? PROMO.code : ($("promo").value || "none"),
+      Day: $("date").value, Time: $("time").value,
+      Name: $("name").value, Phone: $("phone").value, Address: $("address").value,
+      Car: $("vehicle").value, Notes: $("notes").value
+    });
+    $("formBody").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    $("summary").classList.add("hidden");
+    form.reset();
+    $("done").scrollIntoView({block:"center"});
+  } catch(x) {
+    $("err").textContent = fail(x); $("err").classList.remove("hidden");
+    btn.disabled = false; render();
+  }
+});
+
+$("quoteForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("qerr").classList.add("hidden");
+  if (!check(["qname","qphone","qvehicle"])) {
+    $("qerr").textContent = "Add your name, phone and vehicle."; $("qerr").classList.remove("hidden"); return;
+  }
+  try {
+    await send("Free quote request: " + $("qvehicle").value, {
+      Name: $("qname").value, Phone: $("qphone").value, Vehicle: $("qvehicle").value,
+      Service: $("qsvc").value, Notes: $("qnotes").value
+    });
+    $("qdone").classList.remove("hidden");
+    e.target.reset();
+  } catch(x) { $("qerr").textContent = fail(x); $("qerr").classList.remove("hidden"); }
+});
+
+render();
+}
+</script>
+</body>
+</html>

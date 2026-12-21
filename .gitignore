@@ -1,0 +1,6 @@
+flyer.html
+flyer.pdf
+qr.png
+__pycache__/
+node_modules/
+.env
