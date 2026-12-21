@@ -272,8 +272,9 @@ footer b{color:#fff}
           </fieldset>
         </div>
         <div class="done hidden" id="done">
-          <h3>You're booked in!</h3>
-          <p>We got your request and will text you soon to confirm your time.</p>
+          <h3>Almost done!</h3>
+          <p id="doneMsg">We got your request and will text you soon to confirm your time.</p>
+          <pre id="doneText" class="hidden" style="text-align:left;white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;font:14px/1.5 Inter,sans-serif"></pre>
           <a class="btn" href="#top" style="background:var(--blue);color:#fff">Back to top</a>
         </div>
       </form>
@@ -343,7 +344,11 @@ footer b{color:#fff}
 {
 /* ======= EDIT THESE ======= */
 const BOOKING_EMAIL = "";          // where bookings get emailed, e.g. "bndetailing@gmail.com"
-const PHONE = "";                  // shown on the site, e.g. "(720) 555-0123"
+const PHONES = [                   // first number gets the booking texts; both show on the site
+  {name:"", num:""},               // e.g. {name:"Nick", num:"(720) 555-0123"}
+  {name:"Cusak", num:""}
+].filter(p => p.num);
+const PHONE = PHONES[0]?.num || "";
 const PROMO = {code:"NEIGHBOR20", off:20, only:"full"};
 /* ========================== */
 
@@ -371,7 +376,7 @@ $("svcOpts").innerHTML = SVC.map((s,i) => opt("service", s, `${s.desc} · from $
 $("sizeOpts").innerHTML = SIZES.map((s,i) => opt("size", s, s.desc, i===0)).join("");
 $("addOpts").innerHTML = ADDS.map(a => `<label><input type="checkbox" name="addon" id="add-${a.id}" value="${a.id}"> ${a.name} +$${a.price}</label>`).join("");
 
-if (PHONE) $("contact").textContent = "Call or text: " + PHONE;
+if (PHONES.length) $("contact").textContent = "Call or text: " + PHONES.map(p => (p.name ? p.name + " " : "") + p.num).join(" · ");
 
 // date: earliest is tomorrow (local)
 const d = new Date(); d.setDate(d.getDate()+1);
@@ -407,8 +412,17 @@ document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click"
   $("service-" + b.dataset.pick).checked = true; render();
 }));
 
+// No email set: open the customer's texting app with the booking typed out to our phone.
+function textUs(subject, data){
+  const msg = subject + "\n" + Object.entries(data).filter(([k,v]) => v).map(([k,v]) => k.replace(/_/g," ") + ": " + v).join("\n");
+  location.href = "sms:" + PHONE.replace(/[^\d+]/g,"") + "?body=" + encodeURIComponent(msg);
+  return msg;
+}
 async function send(subject, data){
-  if (!BOOKING_EMAIL) throw new Error("setup");
+  if (!BOOKING_EMAIL) {
+    if (!PHONE) throw new Error("setup");
+    return textUs(subject, data);
+  }
   const r = await fetch("https://formsubmit.co/ajax/" + BOOKING_EMAIL, {
     method:"POST",
     headers:{"Content-Type":"application/json", Accept:"application/json"},
@@ -418,7 +432,7 @@ async function send(subject, data){
   if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || "send failed");
 }
 const fail = e => e.message === "setup"
-  ? "Booking isn't hooked up yet (owner: add your email in the code)."
+  ? "Booking isn't hooked up yet (owner: add your phone number in the code)."
   : "Couldn't send that. Please try again" + (PHONE ? " or text us at " + PHONE : "") + ".";
 
 function check(ids){
@@ -438,7 +452,7 @@ form.addEventListener("submit", async e => {
   const s = state();
   const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Sending…";
   try {
-    await send(`New booking: ${s.svc.name} on ${$("date").value} ${$("time").value}`, {
+    const texted = await send(`New booking: ${s.svc.name} on ${$("date").value} ${$("time").value}`, {
       Service: s.svc.name,
       Vehicle_size: SIZES.find(z => z.id === s.size).name,
       Add_ons: s.adds.map(a => a.name).join(", ") || "none",
@@ -448,6 +462,11 @@ form.addEventListener("submit", async e => {
       Name: $("name").value, Phone: $("phone").value, Address: $("address").value,
       Car: $("vehicle").value, Notes: $("notes").value
     });
+    if (texted) {
+      $("doneMsg").textContent = "Your texting app should open with your booking typed out. Hit Send to lock in your spot! If it didn't open, text this to " + PHONE + ":";
+      $("doneText").textContent = texted;
+      $("doneText").classList.remove("hidden");
+    }
     $("formBody").classList.add("hidden");
     $("done").classList.remove("hidden");
     $("summary").classList.add("hidden");
@@ -466,10 +485,11 @@ $("quoteForm").addEventListener("submit", async e => {
     $("qerr").textContent = "Add your name, phone and vehicle."; $("qerr").classList.remove("hidden"); return;
   }
   try {
-    await send("Free quote request: " + $("qvehicle").value, {
+    const texted = await send("Free quote request: " + $("qvehicle").value, {
       Name: $("qname").value, Phone: $("qphone").value, Vehicle: $("qvehicle").value,
       Service: $("qsvc").value, Notes: $("qnotes").value
     });
+    $("qdone").textContent = texted ? "Your texting app should open with your quote request. Hit Send and we'll text you a price!" : "Got it! We'll text you a price soon.";
     $("qdone").classList.remove("hidden");
     e.target.reset();
   } catch(x) { $("qerr").textContent = fail(x); $("qerr").classList.remove("hidden"); }

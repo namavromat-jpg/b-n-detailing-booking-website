@@ -7,7 +7,7 @@ Mobile interior and exterior car detailing in Aurora, CO. `index.html` is the wh
 ## Set up bookings
 At the top of the script in `index.html`, fill in:
 - `BOOKING_EMAIL`: where bookings get emailed (sent through FormSubmit; the first booking sends a confirmation email you must click)
-- `PHONE`: shown in the footer and error messages
+- `PHONES`: your two numbers. Both show on the site. If `BOOKING_EMAIL` is blank, bookings open the customer's texting app with the booking typed out to the first number.
 
 ## Host it
 Any static host works, for example Netlify Drop or GitHub Pages (Settings → Pages → deploy from `main`).
